@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>10 lý do tớ thích cậu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * {
+  box-sizing: border-box;
+}
+
+body {
+  background: #fff6f8;
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  overflow-x: hidden;
+}
+
+/* ===== DESKTOP: căn giữa thật ===== */
+@media (min-width: 769px) {
+  body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+}
+
+/* ===== PAPER ===== */
+.paper {
+  width: 920px;
+  height: 520px;
+  background: #fffdf8;
+  border-radius: 18px;
+  border: 2px solid #f2c1cc;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+  position: relative;
+  overflow: visible; /* cho gấu + tim */
+}
+
+/* viền nét đứt */
+.paper::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px dashed rgba(255, 107, 129, 0.35);
+  border-radius: 10px;
+  pointer-events: none;
+}
+
+/* ===== INNER ===== */
+.paper-inner {
+  width: 100%;
+  height: 100%;
+  padding: 50px 60px;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ===== TEXT ===== */
+#text {
+  font-family: "Patrick Hand", cursive;
+  font-size: 22px;
+  line-height: 1.6;
+  color: #333;
+  white-space: pre-wrap;
+  position: relative;
+}
+
+/* con trỏ */
+#text::after {
+  content: "|";
+  margin-left: 4px;
+  color: #ff6b81;
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 0; }
+  51%, 100% { opacity: 1; }
+}
+
+/* ===== GẤU ===== */
+.bear-top,
+.bear-bottom {
+  position: absolute;
+  font-size: 36px;
+  z-index: 10;
+  pointer-events: none;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.25);
+}
+
+/* gấu trên */
+.bear-top { top: -26px; }
+
+/* gấu dưới */
+.bear-bottom { bottom: 5px; }
+
+/* canh ngang */
+.bear-top.b1,
+.bear-bottom.b1 { left: 18%; }
+
+.bear-top.b2,
+.bear-bottom.b2 {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.bear-top.b3,
+.bear-bottom.b3 { left: 82%; }
+
+/* ===== HEART ===== */
+.heart {
+  position: absolute;
+  bottom: -20px;
+  font-size: 14px;
+  color: rgba(255, 107, 129, 0.4);
+  animation: floatUp linear forwards;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0;
+  }
+  20% { opacity: 0.6; }
+  100% {
+    transform: translateY(-110vh) scale(1.6);
+    opacity: 0;
+  }
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 768px) {
+  body {
+    padding: 20px 14px;
+    display: block; /* ❗ bỏ flex */
+  }
+
+  .paper {
+    width: 100%;
+    max-width: 420px;
+    min-height: 80vh;
+    height: auto;
+    margin: 40px auto; /* tạo khoảng trên & dưới */
+  }
+
+  .paper-inner {
+    padding: 44px 24px 36px;
+  }
+
+  #text {
+    font-size: 20px;
+    line-height: 1.75;
+  }
+
+  .bear-top,
+  .bear-bottom {
+    font-size: 30px;
+  }
+
+  .bear-top { top: -22px; }
+  .bear-bottom { bottom: 5px; }
+}
+  </style>
+</head>
+<body>
+
+<div class="paper">
+    <div class="bear-top b1">🧸</div>
+<div class="bear-top b2">🧸</div>
+<div class="bear-top b3">🧸</div>
+
+  <div class="paper-inner">
+    <div id="text"></div>
+
+  </div>
+
+  <div class="bear-bottom b1">🧸</div>
+<div class="bear-bottom b2">🧸</div>
+<div class="bear-bottom b3">🧸</div>
+</div>
+
+<script>
+const content = `Những điều muốn nói nhưng nói ra giọng nó kì lém, thôi thì viết ra đây nhé:
+1. Tôi thích nghe giọng bà, nghe 1 lần là thích, muốn nghe lần nữa thì là nhớ, những vẫn muốn nghe hoài.
+2. Thích ánh mắt nụ cười của bà, mỗi lần bà cười thì cứ như người cười là toi vạy, làm quên hết mọi chuyện chỉ muốn nhìn cả nghe thêm lần nữa lần nữa và mãi mãi.
+3. Thích những lúc bà vui vẻ, khi chơi game tui thích chơi cùng bà và thấy bà vui, nhìu lúc giận hờn vu vơ vìììììììì bà hong chịu khen tui.
+4. Thích những lúc gọi điện nói chuyện cùng nhau nghe giọng của nhau và ở bên nhau, nhưng tui chẳng biết nói gì, những lần như vậy thời gian thì lại trôi quá nhanh, không biết phải nói gì nhưng tui chỉ muốn được bên bà vậy thoi.
+Điều cuối cùng tôi muốn nói là
+"Tôi thích bà, yêu bà và thương bà lắm"`;
+
+
+const textEl = document.getElementById("text");
+let index = 0;
+
+function typeText() {
+  if (index < content.length) {
+    textEl.textContent += content.charAt(index);
+    index++;
+    setTimeout(typeText, 60);
+  } else {
+    textEl.classList.add("done");
+  }
+}
+
+typeText();
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.textContent = "❤";
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = 6 + Math.random() * 4 + "s";
+  heart.style.fontSize = 12 + Math.random() * 12 + "px";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 10000);
+}
+
+/* mỗi 400ms bay 1 tim */
+setInterval(createHeart, 100);
+</script>
+
+</body>
+</html>
